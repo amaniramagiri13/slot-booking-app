@@ -5,29 +5,20 @@ function App() {
 
   const [slots, setSlots] = useState([]);
 
-  // get slots from backend
   useEffect(() => {
-    fetch("http://localhost:5000/slots")
-      .then(res => res.json())
-      .then(data => setSlots(data));
+    setSlots([
+      { id: 1, time: "10:00 AM", booked: false },
+      { id: 2, time: "11:00 AM", booked: false },
+      { id: 3, time: "12:00 PM", booked: false },
+      { id: 4, time: "1:00 PM", booked: false }
+    ]);
   }, []);
 
   const bookSlot = (id) => {
-
-    fetch(`http://localhost:5000/book/${id}`, {
-      method: "POST"
-    })
-    .then(res => res.json())
-    .then(() => {
-
-      const updatedSlots = slots.map(slot =>
-        slot.id === id ? { ...slot, booked: true } : slot
-      );
-
-      setSlots(updatedSlots);
-
-    });
-
+    const updatedSlots = slots.map(slot =>
+      slot.id === id ? { ...slot, booked: true } : slot
+    );
+    setSlots(updatedSlots);
   };
 
   return (
